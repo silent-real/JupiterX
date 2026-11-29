@@ -13,7 +13,6 @@
 using Console;
 using ExitGames.Client.Photon;
 using GorillaNetworking;
-using Il2CppSystem.Net;
 using JupiterX.Classes.Menu;
 using JupiterX.Classes.Mods;
 using JupiterX.Menu;
@@ -28,7 +27,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 using static JupiterX.Menu.Main;

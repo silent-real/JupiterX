@@ -22,7 +22,6 @@ namespace JupiterX.Mods
     public class Movement
     {
         static Vector3 normal2;
-        static Vector3 vel1;
         static Vector3 vel2;
         static float dist2;
         static int layers;

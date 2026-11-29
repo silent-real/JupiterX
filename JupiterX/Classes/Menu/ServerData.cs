@@ -11,7 +11,6 @@
 // ============================================================
 
 using GorillaNetworking;
-using Il2CppSystem.Net;
 using JupiterX;
 using JupiterX.Menu;
 using JupiterX.Notifications;

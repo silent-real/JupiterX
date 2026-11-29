@@ -12,7 +12,6 @@
 
 using ExitGames.Client.Photon;
 using GorillaNetworking;
-using Harmony;
 using JupiterX.Managers;
 using JupiterX.Menu;
 using JupiterX.Notifications;
@@ -22,7 +21,6 @@ using Photon.Realtime;
 using PlayFab;
 using System;
 using System.Diagnostics;
-using System.Drawing.Drawing2D;
 using System.IO;
 using System.Reflection;
 using System.Text;
