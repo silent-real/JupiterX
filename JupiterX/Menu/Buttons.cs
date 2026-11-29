@@ -958,8 +958,7 @@ namespace JupiterX.Menu
         public static string CurrentCategoryName
         {
             get => Buttons.categoryNames[CurrentCategoryIndex];
-            set =>
-                CurrentCategoryIndex = Buttons.GetCategory(value);
+            set => CurrentCategoryIndex = Buttons.GetCategory(value);
         }
 
         private static readonly Dictionary<string, (int Category, int Index)> cacheGetIndex = new Dictionary<string, (int Category, int Index)>(); // Looping through 800 elements is not a light task :/
