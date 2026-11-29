@@ -61,6 +61,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Soundboard", method =() => Soundboard.LoadSoundboard(), isTogglable = false, toolTip = "Opens the soundboard page for the menu."},
 
                 new ButtonInfo { buttonText = "Achievements", method = AchievementManager.EnterAchievementTab, isTogglable = false, toolTip = "Opens the achievements page." },
+
                 new ButtonInfo { buttonText = "Credits", method =() => CurrentCategoryName = "Credits", isTogglable = false, toolTip = "Opens the credits page." }
             },
 
