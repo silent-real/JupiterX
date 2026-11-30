@@ -772,7 +772,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Spaz Amount", overlapText = "Spaz Amount <color=grey>[</color><color=cyan>0.35</color><color=grey>]</color>", method =() => PhotonBots.SpazAmountUp(), enableMethod =() => PhotonBots.SpazAmountUp(), disableMethod =() => PhotonBots.SpazAmountDown(), incremental = true, isTogglable = false, toolTip = "Changes how extreme the spaz is (0.05-1.5)." },
                 new ButtonInfo { buttonText = "Spaz Speed", overlapText = "Spaz Speed <color=grey>[</color><color=cyan>6</color><color=grey>]</color>", method =() => PhotonBots.SpazSpeedUp(), enableMethod =() => PhotonBots.SpazSpeedUp(), disableMethod =() => PhotonBots.SpazSpeedDown(), incremental = true, isTogglable = false, toolTip = "Changes spaz animation speed (1-30)." },
 
-                new ButtonInfo { buttonText = "Bees", method =() => PhotonBots.BeesBots(), isTogglable = true, toolTip = "Bots swarm around every player in the room." },
+                new ButtonInfo { buttonText = "Bee Bots", method =() => PhotonBots.BeesBots(), isTogglable = true, toolTip = "Bots swarm around every player in the room." },
 
                 new ButtonInfo { buttonText = "Bot Spin", enableMethod =() => PhotonBots.botSpin = true, disableMethod =() => PhotonBots.botSpin = false, isTogglable = true, toolTip = "Bots constantly spin in place." },
                 new ButtonInfo { buttonText = "Spin Speed", overlapText = "Spin Speed <color=grey>[</color><color=cyan>90</color><color=grey>]</color>", method =() => PhotonBots.SpinSpeedUp(), enableMethod =() => PhotonBots.SpinSpeedUp(), disableMethod =() => PhotonBots.SpinSpeedDown(), incremental = true, isTogglable = false, toolTip = "Changes bot spin speed (0-720 deg/s)." },
