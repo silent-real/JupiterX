@@ -1591,20 +1591,33 @@ namespace JupiterX
             return (lineholder, line);
         }
 
-        public static void BetaAntiCosmetic(string cosmeticId)
+        public static void DisconnectOnSpecialCosmetic(string cosmeticId)
         {
-            if (PhotonNetwork.InRoom)
+            if (!PhotonNetwork.InRoom)
+                return;
+            foreach (VRRig rig in GorillaParent.instance.vrrigs)
             {
-                foreach (VRRig rig in GorillaParent.instance.vrrigs)
+                if (rig == null || rig == myVRRig())
+                    continue;
+                if (rig.concatStringOfCosmeticsAllowed.Contains(cosmeticId))
                 {
-                    if (rig != null && rig != myVRRig())
-                    {
-                        if (rig.concatStringOfCosmeticsAllowed.Contains(cosmeticId))
-                        {
-                            PhotonNetwork.Disconnect();
-                            NotificationManager.SendNotification("Someone with " + cosmeticId + " joined.", 5f);
-                        }
-                    }
+                    string playerName = rig.GetName();
+                    string userId = rig.GetPhotonPlayer().UserId;
+                    NotificationManager.SendNotification($"<color=grey>[</color><color=cyan>ANTI SPECIAL COSMETIC</color><color=grey>]</color> You have been disconnected due to {playerName} having {cosmeticId}. Their ID has been saved to a file.", 5f);
+                    string path = Path.Combine(MainPath, "SpecialCosmetics");
+                    Directory.CreateDirectory(path);
+                    string safeName = string.Concat(playerName.Split(Path.GetInvalidFileNameChars()));
+
+                    string actualPath = Path.Combine(path, safeName + ".txt");
+
+                    string content =
+                        $"NickName: {playerName}\n" +
+                        $"UserId: {userId}\n" +
+                        $"Cosmetics: {rig.Cosmetics()}";
+
+                    File.WriteAllText(actualPath, content);
+                    PhotonNetwork.Disconnect();
+                    return;
                 }
             }
         }
