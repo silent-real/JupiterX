@@ -202,9 +202,9 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "10 FPS", method =() => Important.CapFPS(10), toolTip = "Caps your FPS at 15 frames per second."},
                 new ButtonInfo { buttonText = "Unlock FPS", method = Important.UncapFPS, disableMethod =() => Application.targetFrameRate = 144, toolTip = "Unlocks your FPS."},
 
-                new ButtonInfo { buttonText = "Connect to US", method =() => Important.ConnectToRegion("us"), toolTip = "Connects you to the United States servers."},
-                new ButtonInfo { buttonText = "Connect to US West", method =() => Important.ConnectToRegion("usw"), toolTip = "Connects you to the western United States servers."},
-                new ButtonInfo { buttonText = "Connect to EU", method =() => Important.ConnectToRegion("eu"), toolTip = "Connects you to the Europe servers."},
+                new ButtonInfo { buttonText = "Connect to US", method =() => Important.ConnectToRegion("us"), isTogglable = false, toolTip = "Connects you to the United States servers."},
+                new ButtonInfo { buttonText = "Connect to US West", method =() => Important.ConnectToRegion("usw"), isTogglable = false, toolTip = "Connects you to the western United States servers."},
+                new ButtonInfo { buttonText = "Connect to EU", method =() => Important.ConnectToRegion("eu"), isTogglable = false, toolTip = "Connects you to the Europe servers."},
 
                 new ButtonInfo { buttonText = "Turning", method =() => Important.Turning(), isTogglable = true, toolTip = "Lets you turn while moving your right joystick." },
 

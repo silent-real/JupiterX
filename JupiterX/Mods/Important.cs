@@ -64,11 +64,9 @@ namespace JupiterX.Mods
 
         public static void ConnectToRegion(string region)
         {
-            string currentRegion = PhotonNetwork.CloudRegion;
-            if (!string.IsNullOrEmpty(currentRegion))
-                currentRegion = currentRegion.Replace("/*", "");
-            if (currentRegion != region)
-                PhotonNetwork.ConnectToRegion(region);
+            Utility.photonNetworkController.AttemptDisconnect();
+            Utility.photonNetworkController.ConnectToRegion(region);
+            Utility.photonNetworkController.InitiateConnection();
         }
 
         private static float lastTime;
