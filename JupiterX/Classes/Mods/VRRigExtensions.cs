@@ -155,7 +155,7 @@ namespace Console
             rig.GetSpeed()[1];
 
         public static string Cosmetics(this VRRig rig) =>
-            string.Concat(rig.concatStringOfCosmeticsAllowed);
+            rig.concatStringOfCosmeticsAllowed;
     }
 
     public static class GameMode
