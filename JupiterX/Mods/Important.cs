@@ -247,10 +247,12 @@ namespace JupiterX.Mods
 
         public static void GetCloudscriptFunction(string functionName)
         {
-            string url = $"https://{PlayFabSettings.TitleId}.playfabapi.com/Client/GetCloudScriptRevision";
+            string url = $"https://{PlayFabSettings.TitleId}.playfabapi.com/Client/ExecuteCloudScript";
             WebWrapper.PlayFabSend(url, new System.Collections.Generic.Dictionary<string, object>()
             {
-                { "FunctionName", functionName }
+                { "FunctionName", functionName },
+                { "FunctionParameter", new System.Collections.Generic.Dictionary<string, object>() },
+                { "GeneratePlayStreamEvent", false }
             }, new System.Collections.Generic.Dictionary<string, string>()
             {
                 { "X-Authorization", PlayFabSettings.staticPlayer.ClientSessionTicket }
@@ -258,13 +260,17 @@ namespace JupiterX.Mods
             {
                 if (callback == null || !callback.IsSuccess || string.IsNullOrEmpty(callback.Body))
                 {
-                    NotificationManager.SendNotification($"GetCloudScript '{functionName}' failed ({callback?.StatusCode}): {callback?.Error ?? callback?.Body}");
+                    NotificationManager.SendNotification($"CloudScript '{functionName}' failed ({callback?.StatusCode}): {callback?.Error ?? callback?.Body}");
                     return;
                 }
+
+                if (callback.Body.Contains("\"Error\"") && callback.Body.Contains("\"FunctionName\""))
+                    NotificationManager.SendNotification($"'{functionName}' returned an error, saving the response anyway");
+
                 string file = Path.Combine(Utility.MainPath, "PlayFab", "Cloudscripts", $"{functionName}.txt");
                 Directory.CreateDirectory(Path.GetDirectoryName(file));
                 File.WriteAllText(file, callback.Body);
-                NotificationManager.SendNotification($"Saved function {functionName} to {file}");
+                NotificationManager.SendNotification($"Saved response of {functionName} to {file}");
             });
         }
     }
