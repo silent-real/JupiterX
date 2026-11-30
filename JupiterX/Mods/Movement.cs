@@ -542,19 +542,19 @@ namespace JupiterX.Mods
         public static void Platforms()
         {
             Utility.CreatePlatform(false, Utility.RightHandTransform(), Utility.LeftHandTransform(), Utility.RightHandTransform().rotation, 
-                Utility.LeftHandTransform().rotation, new Vector3(0.0125f, 0.28f, 0.3825f), Color.grey);
+                Utility.LeftHandTransform().rotation, new Vector3(0.0125f, 0.28f, 0.3825f), Settings.backgroundColor.GetCurrentColor());
         }
 
         public static void TriggerPlatforms()
         {
             Utility.CreatePlatform(true, Utility.RightHandTransform(), Utility.LeftHandTransform(), Utility.RightHandTransform().rotation, 
-                Utility.LeftHandTransform().rotation, new Vector3(0.0125f, 0.28f, 0.3825f), Color.grey);
+                Utility.LeftHandTransform().rotation, new Vector3(0.0125f, 0.28f, 0.3825f), Settings.backgroundColor.GetCurrentColor());
         }
 
         public static void InvisablePlatforms()
         {
             Utility.CreatePlatform(false, Utility.RightHandTransform(), Utility.LeftHandTransform(), Utility.RightHandTransform().rotation, 
-                Utility.LeftHandTransform().rotation, new Vector3(0.0125f, 0.28f, 0.3825f), Color.grey, true);
+                Utility.LeftHandTransform().rotation, new Vector3(0.0125f, 0.28f, 0.3825f), Settings.backgroundColor.GetCurrentColor(), true);
         }
 
         private static readonly Dictionary<bool, List<GameObject>> frozonicPlatforms = new Dictionary<bool, List<GameObject>>();
@@ -580,7 +580,7 @@ namespace JupiterX.Mods
                 else
                 {
                     platform = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                    platform.GetComponent<Renderer>().material.color = Color.grey;
+                    platform.GetComponent<Renderer>().material.color = Settings.backgroundColor.GetCurrentColor();
                     platform.transform.localScale = new Vector3(0.025f, 0.3f, 0.4f) * 1f;
                     platform.AddComponent<GorillaSurfaceOverride>().overrideIndex = 61;
                     frozonicPlatformList.Add(platform);
