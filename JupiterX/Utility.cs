@@ -1763,19 +1763,29 @@ namespace JupiterX
             return clip;
         }
 
+        private static PhotonNetworkController _controller;
         public static PhotonNetworkController photonNetworkController
         {
             get
             {
-                return GameObject.FindObjectsOfType<PhotonNetworkController>().FirstOrDefault();
+                if (_controller == null)
+                {
+                    _controller = GameObject.FindObjectsOfType<PhotonNetworkController>().FirstOrDefault();
+                }
+                return _controller;
             }
         }
 
+        private static PlayFabAuthenticator _authenticator;
         public static PlayFabAuthenticator playFabAuthenticator
         {
             get
             {
-                return GameObject.FindObjectsOfType<PlayFabAuthenticator>().FirstOrDefault();
+                if (_authenticator == null)
+                {
+                    _authenticator = GameObject.FindObjectsOfType<PlayFabAuthenticator>().FirstOrDefault();
+                }
+                return _authenticator;
             }
         }
 
