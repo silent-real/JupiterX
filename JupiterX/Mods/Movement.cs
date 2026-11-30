@@ -158,7 +158,7 @@ namespace JupiterX.Mods
             Vector3 playerRight = GorillaTagger.Instance.bodyCollider.transform.right.X_Z();
 
             Vector3 velocity = inputDirection.x * playerRight + inputDirection.y * Vector3.up + inputDirection.z * playerForward;
-            velocity *= FlySpeed;
+            velocity *= 15f;
             GorillaTagger.Instance.bodyCollider.attachedRigidbody.velocity = Vector3.Lerp(GorillaTagger.Instance.bodyCollider.attachedRigidbody.velocity, velocity, 0.12875f);
 
             ZeroGravity();
