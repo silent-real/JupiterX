@@ -515,7 +515,7 @@ namespace JupiterX
             "Fading Gold", "Fading Black", "Fading Crimson", "Fading Indigo",
             "Forest", "Blood Moon", "Midnight", "Aurora", "Fire", "Ice",
             "Grape", "Peach", "Toxic", "Galaxy", "Inferno", "Frost",
-            "Jade", "Molten"
+            "Jade", "Molten", "Halloween", "Christmas"
         };
         public static int currentTheme = 0;
         public static void ChangeMenuTheme(bool increment = true)
@@ -907,6 +907,20 @@ namespace JupiterX
                     backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(Color.black, new Color(1f, 0.3f, 0f)) };
                     buttonColors[0] = new ExtGradient { colors = ExtGradient.GetSolidGradient(Color.black) };
                     buttonColors[1] = new ExtGradient { colors = ExtGradient.GetSolidGradient(Color.grey) };
+                    break;
+                case 75: // Halloween
+                    backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(new Color(0.05f, 0f, 0.1f), new Color(1f, 0.4f, 0f)) };
+                    buttonColors[0] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0.1f, 0f, 0.15f)) };
+                    buttonColors[1] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(1f, 0.4f, 0f)) };
+                    textColors[0] = new Color(1f, 0.5f, 0f);
+                    textColors[1] = new Color(0.6f, 0.2f, 0.8f);
+                    break;
+                case 76: // Christmas
+                    backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(new Color(0.7f, 0f, 0.05f), new Color(0.05f, 0.4f, 0.1f)) };
+                    buttonColors[0] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0.05f, 0.3f, 0.08f)) };
+                    buttonColors[1] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0.7f, 0f, 0.05f)) };
+                    textColors[0] = Color.white;
+                    textColors[1] = new Color(1f, 0.84f, 0f);
                     break;
             }
             Buttons.GetIndex("Change Menu Theme").overlapText = $"Change Menu Theme <color=grey>[<color=cyan>{MenuThemes[currentTheme]}</color>]</color>";
