@@ -100,6 +100,12 @@ namespace JupiterX.Mods
         public static void JoinCode(string code) =>
             Utility.photonNetworkController.AttemptToJoinSpecificRoom(code);
 
+        public static void JoinCustomCode() =>
+            KeyboardManager.Input("Enter a code you want to join.", s =>
+            {
+                Utility.photonNetworkController.AttemptToJoinSpecificRoom(s);
+            });
+
         public static void LobbyHop()
         {
             if (PhotonNetwork.InRoom)

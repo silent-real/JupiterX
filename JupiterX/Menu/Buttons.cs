@@ -248,6 +248,7 @@ namespace JupiterX.Menu
 
                 new ButtonInfo { buttonText = "Create Room", method =() => Important.CreateRoom(), isTogglable = false, toolTip = "Creates a custom room." },
 
+                new ButtonInfo { buttonText = "Join Custom Code", method =() => Important.JoinCustomCode(), isTogglable = false, toolTip = "Lets you join a code you type with the keyboard." },
                 new ButtonInfo { buttonText = "Join Code '1'", method =() => Important.JoinCode("1"), isTogglable = false, toolTip = "Lets you join the code \"1\"." },
                 new ButtonInfo { buttonText = "Join Code 'JUPITERX'", method =() => Important.JoinCode("_@-JupiterX-@_"), isTogglable = false, toolTip = "Lets you join the code \"JupiterX\"." },
                 new ButtonInfo { buttonText = "Join Code 'MODS'", method =() => Important.JoinCode("MODS"), isTogglable = false, toolTip = "Lets you join the code \"MODS\"." },
