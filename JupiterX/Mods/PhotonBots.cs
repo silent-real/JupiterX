@@ -7,7 +7,7 @@
 //  or reuse of any part of this project, in whole or in part,
 //  without express written permission is strictly prohibited.
 //
-//  Version: 2.2.0 | By Silent/Ashley/Nova (@s1lnt)
+//  Version: 2.0.0 | By Silent/Ashley/Nova (@s1lnt)
 // ============================================================
 
 // ********************************************
