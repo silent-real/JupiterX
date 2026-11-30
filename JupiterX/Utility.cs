@@ -1609,7 +1609,11 @@ namespace JupiterX
             }
         }
 
-        public static void BetaAntiReport(bool Crash, bool Disconnect)
+        /// <summary>
+        /// type = 0 for crash | type = 1 for disconnect
+        /// </summary>
+        /// <param name="type"></param>
+        public static void AntiReport(int type)
         {
             if (PhotonNetwork.InRoom)
             {
@@ -1627,15 +1631,17 @@ namespace JupiterX
 
                                 if (disR < 0.50f || disL < 0.50f)
                                 {
-                                    if (Crash)
+                                    switch (type)
                                     {
-                                        MakeMeMaster();
-                                        BetaCrashPlayer(rig.GetPhotonPlayer());
-                                    }
-                                    if (Disconnect)
-                                    {
-                                        PhotonNetwork.Disconnect();
-                                        PhotonNetwork.ConnectUsingSettings();
+                                        case 0:
+                                            NotificationManager.SendNotification($"<color=grey>[</color><color=cyan>ANTI REPORT</color><color=grey>]</color> Crashing {rig.GetName()} becuase they tried to report you", 3f);
+                                            MakeMeMaster();
+                                            BetaCrashPlayer(rig.GetPhotonPlayer());
+                                            break;
+                                        case 1:
+                                            NotificationManager.SendNotification($"<color=grey>[</color><color=cyan>ANTI REPORT</color><color=grey>]</color> You have been disconnected {rig.GetName()} tried to report you", 3f);
+                                            PhotonNetwork.Disconnect();
+                                            break;
                                     }
                                 }
                             }

@@ -228,8 +228,8 @@ namespace JupiterX.Menu
 
                 new ButtonInfo { buttonText = "Flush RPCs", method = Utility.FlushRPCS, isTogglable = false, toolTip = "Flushes all RPC calls, good after you stop spamming." },
 
-                new ButtonInfo { buttonText = "Anti Report <color=grey>[</color><color=cyan>DISCONNECT</color><color=grey>]</color>", method =() => Utility.BetaAntiReport(false, true), isTogglable = true, toolTip = "Disconnects you when someone is close to the report button." },
-                new ButtonInfo { buttonText = "Anti Report <color=grey>[</color><color=cyan>CRASH</color><color=grey>]</color>", method =() => Utility.BetaAntiReport(true, false), isTogglable = true, toolTip = "Crashes the person who tries to report you when someone is close to the report button." },
+                new ButtonInfo { buttonText = "Anti Report <color=grey>[</color><color=cyan>DISCONNECT</color><color=grey>]</color>", method =() => Utility.AntiReport(1), isTogglable = true, toolTip = "Disconnects you when someone is close to the report button." },
+                new ButtonInfo { buttonText = "Anti Report <color=grey>[</color><color=cyan>CRASH</color><color=grey>]</color>", method =() => Utility.AntiReport(0), isTogglable = true, toolTip = "Crashes the person who tries to report you when someone is close to the report button." },
                 new ButtonInfo { buttonText = "Anti Moderator", method =() => Utility.BetaAntiCosmetic("LBAAK."), isTogglable = true, toolTip = "Disconnects you when someone has the moderator stick." },
                 new ButtonInfo { buttonText = "Anti Admin", method =() => Utility.BetaAntiCosmetic("LBAAD."), isTogglable = true, toolTip = "Disconnects you when someone has the admin badge." },
                 new ButtonInfo { buttonText = "Anti Finger Painter", method =() => Utility.BetaAntiCosmetic("LBADE."), isTogglable = true, toolTip = "Disconnects you when someone has the finger painter." },
