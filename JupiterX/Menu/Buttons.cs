@@ -756,6 +756,27 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Spaz Bots", method =() => PhotonBots.SpazBots(), isTogglable = true, toolTip = "Makes bots spaz out randomly." },
                 new ButtonInfo { buttonText = "Stop Movement", method =() => PhotonBots.StopMovement(), isTogglable = false, toolTip = "Stops all bot movement." },
 
+                new ButtonInfo { buttonText = "Circle Bots", method =() => PhotonBots.CircleBots(), isTogglable = true, toolTip = "Arranges bots in a flat circle." },
+                new ButtonInfo { buttonText = "Spiral Bots", method =() => PhotonBots.SpiralBots(), isTogglable = true, toolTip = "Makes bots spiral in and out." },
+                new ButtonInfo { buttonText = "Wave Bots", method =() => PhotonBots.WaveBots(), isTogglable = true, toolTip = "Makes bots form a moving sine wave." },
+                new ButtonInfo { buttonText = "Grid Bots", method =() => PhotonBots.GridBots(), isTogglable = true, toolTip = "Arranges bots in a square grid." },
+                new ButtonInfo { buttonText = "Wander Bots", method =() => PhotonBots.WanderBots(), isTogglable = true, toolTip = "Bots randomly wander around you." },
+                new ButtonInfo { buttonText = "Follow Me", method =() => PhotonBots.FollowMe(), isTogglable = true, toolTip = "Bots trail behind you in a line." },
+                new ButtonInfo { buttonText = "Split Circle", method =() => PhotonBots.SplitCircle(), isTogglable = true, toolTip = "Half the bots orbit one way, half the other." },
+                new ButtonInfo { buttonText = "Figure 8", method =() => PhotonBots.Figure8Bots(), isTogglable = true, toolTip = "Bots fly in a figure-8 path." },
+                new ButtonInfo { buttonText = "Heart Bots", method =() => PhotonBots.HeartBots(), isTogglable = true, toolTip = "Arranges bots in a heart shape." },
+
+                new ButtonInfo { buttonText = "Spaz Arms", enableMethod =() => PhotonBots.spazArms = true, disableMethod =() => PhotonBots.spazArms = false, isTogglable = true, toolTip = "Makes bot arms thrash wildly." },
+                new ButtonInfo { buttonText = "Spaz Head", enableMethod =() => PhotonBots.spazHead = true, disableMethod =() => PhotonBots.spazHead = false, isTogglable = true, toolTip = "Makes bot heads spaz out." },
+                new ButtonInfo { buttonText = "Spaz Body", enableMethod =() => PhotonBots.spazBody = true, disableMethod =() => PhotonBots.spazBody = false, isTogglable = true, toolTip = "Makes bot bodies jitter around." },
+                new ButtonInfo { buttonText = "Spaz Amount", overlapText = "Spaz Amount <color=grey>[</color><color=cyan>0.35</color><color=grey>]</color>", method =() => PhotonBots.SpazAmountUp(), enableMethod =() => PhotonBots.SpazAmountUp(), disableMethod =() => PhotonBots.SpazAmountDown(), incremental = true, isTogglable = false, toolTip = "Changes how extreme the spaz is (0.05-1.5)." },
+                new ButtonInfo { buttonText = "Spaz Speed", overlapText = "Spaz Speed <color=grey>[</color><color=cyan>6</color><color=grey>]</color>", method =() => PhotonBots.SpazSpeedUp(), enableMethod =() => PhotonBots.SpazSpeedUp(), disableMethod =() => PhotonBots.SpazSpeedDown(), incremental = true, isTogglable = false, toolTip = "Changes spaz animation speed (1-30)." },
+
+                new ButtonInfo { buttonText = "Bees", method =() => PhotonBots.BeesBots(), isTogglable = true, toolTip = "Bots swarm around every player in the room." },
+
+                new ButtonInfo { buttonText = "Bot Spin", enableMethod =() => PhotonBots.botSpin = true, disableMethod =() => PhotonBots.botSpin = false, isTogglable = true, toolTip = "Bots constantly spin in place." },
+                new ButtonInfo { buttonText = "Spin Speed", overlapText = "Spin Speed <color=grey>[</color><color=cyan>90</color><color=grey>]</color>", method =() => PhotonBots.SpinSpeedUp(), enableMethod =() => PhotonBots.SpinSpeedUp(), disableMethod =() => PhotonBots.SpinSpeedDown(), incremental = true, isTogglable = false, toolTip = "Changes bot spin speed (0-720 deg/s)." },
+
                 new ButtonInfo { buttonText = "Orbit Radius", overlapText = "Orbit Radius <color=grey>[</color><color=cyan>3.5</color><color=grey>]</color>", method =() => PhotonBots.RadiusUp(), enableMethod =() => PhotonBots.RadiusUp(), disableMethod =() => PhotonBots.RadiusDown(), incremental = true, isTogglable = false, toolTip = "Changes the orbit radius (1-15)." },
                 new ButtonInfo { buttonText = "Orbit Speed", overlapText = "Orbit Speed <color=grey>[</color><color=cyan>60</color><color=grey>]</color>", method =() => PhotonBots.SpeedUp(), enableMethod =() => PhotonBots.SpeedUp(), disableMethod =() => PhotonBots.SpeedDown(), incremental = true, isTogglable = false, toolTip = "Changes the orbit speed (0-180)." },
 

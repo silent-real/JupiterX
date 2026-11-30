@@ -10,6 +10,10 @@
 //  Version: 2.0.0 | By Silent/Ashley/Nova (@s1lnt)
 // ============================================================
 
+// ********************************************
+// PhotonBots.cs Original made by Zenith
+// ********************************************
+
 using ExitGames.Client.Photon;
 using JupiterX.Classes.Menu;
 using JupiterX.Managers;
@@ -24,11 +28,6 @@ using UnityEngine;
 
 namespace JupiterX.Mods
 {
-    /*
-     Thanks to zenith for giving me this <3
-     Moca no one glazes you or wtv you say lmao
-     Photon bots are ass >w<
-     */
     public static class PhotonBots
     {
         public static int botCount = 10;
@@ -276,6 +275,57 @@ namespace JupiterX.Mods
         private static readonly string[] botNamePresets = new string[] { "JUPITERX", "ZENITHMODZ", "Novax", "NSWARM", "meorw" }; // NSwarm is a CSwarm reference -silent/nova
         private static int botNamePresetIndex = 0;
 
+        public static bool spazArms = false;
+        public static bool spazHead = false;
+        public static bool spazBody = false;
+        public static bool botSpin = false;
+        public static float spazAmount = 0.35f;
+        public static float spazSpeed = 6f;
+        public static float spinSpeed = 90f;
+
+        public static void ToggleSpazArms() => spazArms = !spazArms;
+        public static void ToggleSpazHead() => spazHead = !spazHead;
+        public static void ToggleSpazBody() => spazBody = !spazBody;
+        public static void ToggleBotSpin() => botSpin = !botSpin;
+
+        public static void SpazAmountUp() { spazAmount = Mathf.Min(1.5f, spazAmount + 0.1f); UpdateSpazAmountLabel(); }
+        public static void SpazAmountDown() { spazAmount = Mathf.Max(0.05f, spazAmount - 0.1f); UpdateSpazAmountLabel(); }
+        public static void SpazSpeedUp() { spazSpeed = Mathf.Min(30f, spazSpeed + 1f); UpdateSpazSpeedLabel(); }
+        public static void SpazSpeedDown() { spazSpeed = Mathf.Max(1f, spazSpeed - 1f); UpdateSpazSpeedLabel(); }
+        public static void SpinSpeedUp() { spinSpeed = Mathf.Min(720f, spinSpeed + 15f); UpdateSpinSpeedLabel(); }
+        public static void SpinSpeedDown() { spinSpeed = Mathf.Max(0f, spinSpeed - 15f); UpdateSpinSpeedLabel(); }
+
+        private static void UpdateSpazAmountLabel()
+        {
+            try
+            {
+                ButtonInfo btn = Buttons.GetIndex("Spaz Amount");
+                if (btn != null)
+                    btn.overlapText = "Spaz Amount <color=grey>[</color><color=cyan>" + spazAmount.ToString("0.00") + "</color><color=grey>]</color>";
+            }
+            catch { }
+        }
+        private static void UpdateSpazSpeedLabel()
+        {
+            try
+            {
+                ButtonInfo btn = Buttons.GetIndex("Spaz Speed");
+                if (btn != null)
+                    btn.overlapText = "Spaz Speed <color=grey>[</color><color=cyan>" + spazSpeed.ToString("0") + "</color><color=grey>]</color>";
+            }
+            catch { }
+        }
+        private static void UpdateSpinSpeedLabel()
+        {
+            try
+            {
+                ButtonInfo btn = Buttons.GetIndex("Spin Speed");
+                if (btn != null)
+                    btn.overlapText = "Spin Speed <color=grey>[</color><color=cyan>" + spinSpeed.ToString("0") + "</color><color=grey>]</color>";
+            }
+            catch { }
+        }
+
         public static void OrbitMe()
         {
             moveMode = 1;
@@ -302,6 +352,34 @@ namespace JupiterX.Mods
         {
             moveMode = 5;
             ExclusiveFormation("Spaz Bots");
+            UpdateMovement();
+        }
+
+        public static void CircleBots() { moveMode = 6; ExclusiveFormation("Circle Bots"); UpdateMovement(); }
+        public static void SpiralBots() { moveMode = 7; spiralT = 0f; ExclusiveFormation("Spiral Bots"); UpdateMovement(); }
+        public static void WaveBots() { moveMode = 8; waveT = 0f; ExclusiveFormation("Wave Bots"); UpdateMovement(); }
+        public static void GridBots() { moveMode = 9; ExclusiveFormation("Grid Bots"); UpdateMovement(); }
+        public static void WanderBots() { moveMode = 10; InitWander(); ExclusiveFormation("Wander Bots"); UpdateMovement(); }
+        public static void FollowMe() { moveMode = 11; ExclusiveFormation("Follow Me"); UpdateMovement(); }
+        public static void SplitCircle() { moveMode = 12; ExclusiveFormation("Split Circle"); UpdateMovement(); }
+        public static void Figure8Bots() { moveMode = 13; figureT = 0f; ExclusiveFormation("Figure 8"); UpdateMovement(); }
+        public static void HeartBots() { moveMode = 14; heartT = 0f; ExclusiveFormation("Heart Bots"); UpdateMovement(); }
+
+        private static float spiralT = 0f, waveT = 0f, figureT = 0f, heartT = 0f;
+        private static Vector3[] wanderOffsets = null;
+        private static Vector3[] wanderTargets = null;
+
+        private static float beeT = 0f;
+        private static float[] beeOrbitSeed = null;
+        private static VRRig[] beeTargets = null;
+
+        public static void BeesBots()
+        {
+            moveMode = 15;
+            beeT = 0f;
+            beeTargets = null;
+            beeOrbitSeed = null;
+            ExclusiveFormation("Bees");
             UpdateMovement();
         }
 
@@ -460,7 +538,12 @@ namespace JupiterX.Mods
 
         private static void ExclusiveFormation(params string[] keep)
         {
-            string[] formations = new string[] { "Orbit Me", "Orbit Gun", "Stack Bots", "Line Bots", "Spaz Bots" };
+            string[] formations = new string[]
+            {
+                "Orbit Me", "Orbit Gun", "Stack Bots", "Line Bots", "Spaz Bots",
+                "Circle Bots", "Spiral Bots", "Wave Bots", "Grid Bots", "Wander Bots",
+                "Follow Me", "Split Circle", "Figure 8", "Heart Bots", "Bees"
+            };
             foreach (string name in formations)
             {
                 bool skip = false;
@@ -701,6 +784,109 @@ namespace JupiterX.Mods
                 case 5:
                     UpdateSpazPositions();
                     break;
+                case 6:
+                    UpdateCirclePositions();
+                    break;
+                case 7:
+                    UpdateSpiralPositions();
+                    break;
+                case 8:
+                    UpdateWavePositions();
+                    break;
+                case 9:
+                    UpdateGridPositions();
+                    break;
+                case 10:
+                    UpdateWanderPositions();
+                    break;
+                case 11:
+                    UpdateFollowPositions();
+                    break;
+                case 12:
+                    UpdateSplitCircle();
+                    break;
+                case 13:
+                    UpdateFigure8Positions();
+                    break;
+                case 14:
+                    UpdateHeartPositions();
+                    break;
+                case 15:
+                    UpdateBeesPositions();
+                    break;
+            }
+        }
+
+        private static void UpdateBeesPositions()
+        {
+            if (bots.Count == 0) return;
+            beeT += Time.deltaTime;
+
+            try
+            {
+                if (beeTargets == null || beeTargets.Length == 0)
+                {
+                    List<VRRig> found = new List<VRRig>();
+                    try
+                    {
+                        VRRig[] all = UnityEngine.Object.FindObjectsOfType<VRRig>();
+                        VRRig me = null;
+                        try { if (GorillaTagger.Instance != null) me = Utility.myVRRig(); } catch { }
+                        for (int i = 0; i < all.Length; i++)
+                        {
+                            try
+                            {
+                                VRRig r = all[i];
+                                if (r == null || r == me) continue;
+                                if (r.photonView == null || r.photonView.Owner == null) continue;
+                                string nick = r.photonView.Owner.NickName;
+                                if (!string.IsNullOrEmpty(nick) && nick.StartsWith(botPrefix)) continue;
+                                found.Add(r);
+                            }
+                            catch { }
+                        }
+                    }
+                    catch { }
+                    beeTargets = found.ToArray();
+                }
+            }
+            catch { }
+
+            Vector3 center = GetSpawnCenter();
+            if (center == Vector3.zero) return;
+
+            int totalBots = bots.Count;
+            int totalTargets = (beeTargets != null) ? beeTargets.Length : 0;
+
+            if (totalTargets == 0)
+            {
+                for (int i = 0; i < totalBots; i++)
+                {
+                    float seed = i * 1.618f;
+                    float ang = beeT * 4f + seed;
+                    float r = 1.2f + Mathf.Sin(beeT * 6f + seed) * 0.4f;
+                    float y = 0.6f + Mathf.Sin(beeT * 7f + seed * 2f) * 0.4f;
+                    bots[i].SetTargetPos(center + new Vector3(Mathf.Cos(ang) * r, y, Mathf.Sin(ang) * r));
+                }
+                return;
+            }
+
+            for (int i = 0; i < totalBots; i++)
+            {
+                int targetIdx = i % totalTargets;
+                Vector3 tp;
+                try
+                {
+                    VRRig rig = beeTargets[targetIdx];
+                    if (rig == null || rig.transform == null) { tp = center; }
+                    else tp = rig.transform.position;
+                }
+                catch { tp = center; }
+                float seed = i * 1.618f;
+                float ang = beeT * 5f + seed;
+                float r = 0.9f + Mathf.Sin(beeT * 9f + seed) * 0.35f;
+                float y = 0.9f + Mathf.Sin(beeT * 11f + seed * 3f) * 0.45f;
+                bots[i].SetTargetPos(tp + new Vector3(Mathf.Cos(ang) * r, y, Mathf.Sin(ang) * r));
             }
         }
 
@@ -754,6 +940,179 @@ namespace JupiterX.Mods
                     bots[i].SetTargetPos(center + new Vector3(UnityEngine.Random.Range(-3f, 3f), UnityEngine.Random.Range(0.3f, 3.5f), UnityEngine.Random.Range(-3f, 3f)));
             }
             catch { }
+        }
+
+        private static void UpdateCirclePositions()
+        {
+            if (bots.Count == 0) return;
+            Vector3 center = GetSpawnCenter();
+            if (center == Vector3.zero) return;
+            orbitAngle += orbitSpeed * Time.deltaTime;
+            if (orbitAngle >= 360f) orbitAngle -= 360f;
+            int total = bots.Count;
+            for (int i = 0; i < total; i++)
+            {
+                float rad = (orbitAngle + (360f / total) * i) * 0.0174532924f;
+                bots[i].SetTargetPos(center + new Vector3(Mathf.Cos(rad) * orbitRadius, 0.3f, Mathf.Sin(rad) * orbitRadius));
+            }
+        }
+
+        private static void UpdateSpiralPositions()
+        {
+            if (bots.Count == 0) return;
+            Vector3 center = GetSpawnCenter();
+            if (center == Vector3.zero) return;
+            spiralT += Time.deltaTime * (orbitSpeed / 60f);
+            int total = bots.Count;
+            for (int i = 0; i < total; i++)
+            {
+                float r = orbitRadius * (0.3f + 0.7f * ((spiralT + i * 0.3f) % 1f));
+                float rad = (spiralT * 200f + (360f / total) * i) * 0.0174532924f;
+                bots[i].SetTargetPos(center + new Vector3(Mathf.Cos(rad) * r, 0.3f + (r * 0.3f), Mathf.Sin(rad) * r));
+            }
+        }
+
+        private static void UpdateWavePositions()
+        {
+            if (bots.Count == 0) return;
+            Vector3 center = GetSpawnCenter();
+            if (center == Vector3.zero) return;
+            waveT += Time.deltaTime * 3f;
+            Vector3 fwd = Vector3.forward;
+            try
+            {
+                if (GorillaTagger.Instance != null && GorillaTagger.Instance.headCollider != null)
+                {
+                    Vector3 f = GorillaTagger.Instance.headCollider.transform.forward;
+                    f.y = 0;
+                    if (f.sqrMagnitude > 0.001f) fwd = f.normalized;
+                }
+            }
+            catch { }
+            Vector3 right = new Vector3(fwd.z, 0f, -fwd.x);
+            int total = bots.Count;
+            for (int i = 0; i < total; i++)
+            {
+                float x = (i - (total - 1) / 2f) * 1.5f;
+                float y = Mathf.Sin(waveT + i * 0.6f) * 1.2f;
+                bots[i].SetTargetPos(center + right * x + new Vector3(0f, 1f + y, 0f));
+            }
+        }
+
+        private static void UpdateGridPositions()
+        {
+            if (bots.Count == 0) return;
+            Vector3 center = GetSpawnCenter();
+            if (center == Vector3.zero) return;
+            int total = bots.Count;
+            int side = Mathf.CeilToInt(Mathf.Sqrt(total));
+            float spacing = 1.5f;
+            for (int i = 0; i < total; i++)
+            {
+                int gx = i % side, gz = i / side;
+                float ox = (gx - (side - 1) / 2f) * spacing;
+                float oz = (gz - (side - 1) / 2f) * spacing;
+                bots[i].SetTargetPos(center + new Vector3(ox, 0.3f, oz));
+            }
+        }
+
+        private static void InitWander()
+        {
+            wanderOffsets = new Vector3[bots.Count];
+            wanderTargets = new Vector3[bots.Count];
+            Vector3 center = GetSpawnCenter();
+            for (int i = 0; i < bots.Count; i++)
+            {
+                wanderOffsets[i] = new Vector3(UnityEngine.Random.Range(-3f, 3f), UnityEngine.Random.Range(0f, 2f), UnityEngine.Random.Range(-3f, 3f));
+                wanderTargets[i] = center + wanderOffsets[i];
+            }
+        }
+
+        private static void UpdateWanderPositions()
+        {
+            if (bots.Count == 0) return;
+            if (wanderOffsets == null || wanderOffsets.Length < bots.Count) InitWander();
+            Vector3 center = GetSpawnCenter();
+            for (int i = 0; i < bots.Count; i++)
+            {
+                if (UnityEngine.Random.value < 0.02f)
+                {
+                    wanderOffsets[i] += new Vector3(UnityEngine.Random.Range(-2f, 2f), UnityEngine.Random.Range(-1f, 1f), UnityEngine.Random.Range(-2f, 2f));
+                    wanderOffsets[i] = Vector3.ClampMagnitude(wanderOffsets[i], 6f);
+                    wanderTargets[i] = center + wanderOffsets[i];
+                }
+                bots[i].SetTargetPos(Vector3.Lerp(bots[i].GetTargetPos(), wanderTargets[i], Time.deltaTime * 2f));
+            }
+        }
+
+        private static void UpdateFollowPositions()
+        {
+            if (bots.Count == 0) return;
+            Vector3 me = GetSpawnCenter();
+            if (me == Vector3.zero) return;
+            Vector3 fwd = Vector3.forward;
+            try
+            {
+                if (GorillaTagger.Instance != null && GorillaTagger.Instance.headCollider != null)
+                {
+                    Vector3 f = GorillaTagger.Instance.headCollider.transform.forward;
+                    f.y = 0;
+                    if (f.sqrMagnitude > 0.001f) fwd = f.normalized;
+                }
+            }
+            catch { }
+            int total = bots.Count;
+            for (int i = 0; i < total; i++)
+                bots[i].SetTargetPos(me - fwd * (2f + i * 1.5f) + new Vector3(0f, 0.3f, 0f));
+        }
+
+        private static void UpdateSplitCircle()
+        {
+            if (bots.Count == 0) return;
+            Vector3 center = GetSpawnCenter();
+            if (center == Vector3.zero) return;
+            orbitAngle += orbitSpeed * Time.deltaTime;
+            if (orbitAngle >= 360f) orbitAngle -= 360f;
+            int total = bots.Count, half = Mathf.Max(1, total / 2);
+            for (int i = 0; i < total; i++)
+            {
+                float dir = i < half ? 1f : -1f;
+                float rad = (orbitAngle * dir + (360f / half) * (i % half)) * 0.0174532924f;
+                bots[i].SetTargetPos(center + new Vector3(Mathf.Cos(rad) * orbitRadius, 0.3f, Mathf.Sin(rad) * orbitRadius));
+            }
+        }
+
+        private static void UpdateFigure8Positions()
+        {
+            if (bots.Count == 0) return;
+            Vector3 center = GetSpawnCenter();
+            if (center == Vector3.zero) return;
+            figureT += Time.deltaTime * (orbitSpeed / 60f);
+            int total = bots.Count;
+            for (int i = 0; i < total; i++)
+            {
+                float t = figureT + i * (6.2831855f / total);
+                float x = Mathf.Sin(t) * orbitRadius;
+                float z = Mathf.Sin(t * 2f) * orbitRadius * 0.5f;
+                bots[i].SetTargetPos(center + new Vector3(x, 0.3f, z));
+            }
+        }
+
+        private static void UpdateHeartPositions()
+        {
+            if (bots.Count == 0) return;
+            Vector3 center = GetSpawnCenter();
+            if (center == Vector3.zero) return;
+            heartT += Time.deltaTime * (orbitSpeed / 60f);
+            int total = bots.Count;
+            float scale = orbitRadius / 10f;
+            for (int i = 0; i < total; i++)
+            {
+                float t = heartT + i * (6.2831855f / total);
+                float x = 16f * Mathf.Pow(Mathf.Sin(t), 3f);
+                float z = 13f * Mathf.Cos(t) - 5f * Mathf.Cos(2f * t) - 2f * Mathf.Cos(3f * t) - Mathf.Cos(4f * t);
+                bots[i].SetTargetPos(center + new Vector3(x * scale, 0.3f, z * scale));
+            }
         }
 
         public static List<Vector3> GetBotPositions()
@@ -881,6 +1240,7 @@ namespace JupiterX.Mods
                     }
                     catch { }
                 }
+                try { if (moveMode != 0) UpdateMovement(); } catch { }
                 try { PumpBotAudio(Time.deltaTime); } catch { }
                 try { PumpBotAttack(Time.deltaTime); } catch { }
             }
@@ -1048,14 +1408,50 @@ namespace JupiterX.Mods
                     return;
                 try
                 {
-                    float yaw = (botIndex * 47f) % 360f;
-                    int yawInt = (int)yaw;
-                    Quaternion headRot = Quaternion.Euler(0f, yaw, 0f);
+                    float baseYaw = (botIndex * 47f) % 360f;
+                    int yawInt = (int)baseYaw;
+                    Quaternion headRot = Quaternion.Euler(0f, baseYaw, 0f);
                     Vector3 lPos = new Vector3(-1f, -0.45f, 0f);
                     Quaternion lRot = Quaternion.identity;
                     Vector3 rPos = new Vector3(-1f, -0.45f, 0f);
-                    Quaternion rRot = Quaternion.Euler(0f, yaw, 0f);
-                    try { PhotonBots.TryGetMirrorPose(targetPos, ref headRot, ref lPos, ref lRot, ref rPos, ref rRot, ref yawInt); } catch { }
+                    Quaternion rRot = Quaternion.Euler(0f, baseYaw, 0f);
+                    Vector3 bodyPos = targetPos;
+
+                    try { PhotonBots.TryGetMirrorPose(bodyPos, ref headRot, ref lPos, ref lRot, ref rPos, ref rRot, ref yawInt); } catch { }
+
+                    float t = Time.time * PhotonBots.spazSpeed + botIndex * 1.37f;
+                    float amt = PhotonBots.spazAmount;
+
+                    if (PhotonBots.spazArms)
+                    {
+                        float sx = Mathf.Sin(t * 13f), sy = Mathf.Sin(t * 17f + 1f), sz = Mathf.Sin(t * 11f + 2f);
+                        float tx = Mathf.Sin(t * 19f + 3f), ty = Mathf.Sin(t * 23f + 4f), tz = Mathf.Sin(t * 29f + 5f);
+                        lPos = new Vector3(-1f + sx * amt, -0.45f + sy * amt, sz * amt);
+                        lRot = Quaternion.Euler(tx * 360f, ty * 360f, tz * 360f);
+                        rPos = new Vector3(-1f + tx * amt, -0.45f + ty * amt, tz * amt);
+                        rRot = Quaternion.Euler(sx * 360f, sy * 360f, sz * 360f);
+                    }
+
+                    if (PhotonBots.spazHead)
+                    {
+                        float hx = Mathf.Sin(t * 21f + 6f);
+                        float hy = Mathf.Sin(t * 27f + 7f);
+                        float hz = Mathf.Sin(t * 31f + 8f);
+                        headRot = Quaternion.Euler(hx * 180f * amt, hy * 360f * amt, hz * 180f * amt);
+                        yawInt = (int)(hy * 360f * amt);
+                    }
+
+                    if (PhotonBots.spazBody)
+                    {
+                        float bx = Mathf.Sin(t * 37f + 9f);
+                        float by = Mathf.Sin(t * 41f + 10f);
+                        float bz = Mathf.Sin(t * 43f + 11f);
+                        bodyPos = targetPos + new Vector3(bx * amt * 0.5f, by * amt * 0.5f, bz * amt * 0.5f);
+                    }
+
+                    if (PhotonBots.botSpin)
+                        yawInt = (int)((Time.time * PhotonBots.spinSpeed + botIndex * 30f) % 360f);
+
                     object[] viewData = new object[]
                     {
                         rigViewId,
@@ -1066,7 +1462,7 @@ namespace JupiterX.Mods
                         lRot,
                         rPos,
                         rRot,
-                        targetPos,
+                        bodyPos,
                         yawInt,
                         0,
                         0
@@ -1227,7 +1623,7 @@ namespace JupiterX.Mods
                 data.Add((byte)5, null);
                 data.Add((byte)6, BoxManager.BoxAny(timestamp));
                 data.Add((byte)7, BoxManager.BoxAny(viewIds[0]));
-                client.OpRaiseEvent(PhotonBots.PUN_INSTANTIATE_EVENT, data, new RaiseEventOptions // RaiseEvent leaked oh no -nova
+                client.OpRaiseEvent(PhotonBots.PUN_INSTANTIATE_EVENT, data, new RaiseEventOptions
                 {
                     Receivers = ReceiverGroup.Others,
                     CachingOption = EventCaching.AddToRoomCache
