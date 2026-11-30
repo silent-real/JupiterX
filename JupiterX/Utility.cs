@@ -499,24 +499,24 @@ namespace JupiterX
         }
 
         private static string[] MenuThemes = new string[]
-{
-    "Default", "Blue", "Rainbow", "Red", "Transparent", "Pastel",
-    "Rig Color", "Yellow", "Green", "Fading Grey", "Fading Red", "Fading Blue",
-    "Fading Yellow", "Fading Magenta", "White", "Black",
-    "Cyan", "Orange", "Purple", "Pink", "Lime", "Crimson",
-    "Fading Cyan", "Fading Green", "Fading Orange", "Fading White",
-    "Ocean", "Sunset",
-    "Teal", "Indigo", "Gold", "Silver", "Maroon", "Navy",
-    "Olive", "Turquoise", "Lavender", "Salmon", "Mint", "Coral",
-    "Violet", "Amber", "Emerald", "Ruby", "Sapphire", "Rose",
-    "Slate", "Bronze", "Hot Pink", "Neon Blue", "Neon Green",
-    "Neon Pink", "Neon Purple",
-    "Fading Purple", "Fading Pink", "Fading Lime", "Fading Teal",
-    "Fading Gold", "Fading Black", "Fading Crimson", "Fading Indigo",
-    "Forest", "Blood Moon", "Midnight", "Aurora", "Fire", "Ice",
-    "Grape", "Peach", "Toxic", "Galaxy", "Inferno", "Frost",
-    "Jade", "Molten"
-};
+        {
+            "Default", "Blue", "Rainbow", "Red", "Transparent", "Pastel",
+            "Rig Color", "Yellow", "Green", "Fading Grey", "Fading Red", "Fading Blue",
+            "Fading Yellow", "Fading Magenta", "White", "Black",
+            "Cyan", "Orange", "Purple", "Pink", "Lime", "Crimson",
+            "Fading Cyan", "Fading Green", "Fading Orange", "Fading White",
+            "Ocean", "Sunset",
+            "Teal", "Indigo", "Gold", "Silver", "Maroon", "Navy",
+            "Olive", "Turquoise", "Lavender", "Salmon", "Mint", "Coral",
+            "Violet", "Amber", "Emerald", "Ruby", "Sapphire", "Rose",
+            "Slate", "Bronze", "Hot Pink", "Neon Blue", "Neon Green",
+            "Neon Pink", "Neon Purple",
+            "Fading Purple", "Fading Pink", "Fading Lime", "Fading Teal",
+            "Fading Gold", "Fading Black", "Fading Crimson", "Fading Indigo",
+            "Forest", "Blood Moon", "Midnight", "Aurora", "Fire", "Ice",
+            "Grape", "Peach", "Toxic", "Galaxy", "Inferno", "Frost",
+            "Jade", "Molten"
+        };
         public static int currentTheme = 0;
         public static void ChangeMenuTheme(bool increment = true)
         {
