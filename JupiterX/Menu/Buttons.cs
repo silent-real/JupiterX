@@ -104,7 +104,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Change Page Type", method =() => Utility.ChangePageType(), enableMethod =() => Utility.ChangePageType(), disableMethod =() => Utility.ChangePageType(false), incremental = true, overlapText = "Change Page Type <color=grey>[<color=cyan>Side</color>]</color>", isTogglable = false, toolTip = "Changes the page type." },
                 new ButtonInfo { buttonText = "Change Font Style", method =() => Utility.ChangeFontStyle(), enableMethod =() => Utility.ChangeFontStyle(), disableMethod =() => Utility.ChangeFontStyle(false), incremental = true, overlapText = "Change Font Style <color=grey>[<color=cyan>Default</color>]</color>", isTogglable = false, toolTip = "Changes the font style of the menu." },
 
-                new ButtonInfo { buttonText = "Change Input Text Color", overlapText = "Change Input Text Color <color=grey>[</color><color=cyan>Cyan</color><color=grey>]</color>", method =() => Settings.ChangeInputTextColor(), enableMethod =() => Settings.ChangeInputTextColor(), disableMethod =() => Settings.ChangeInputTextColor(false), incremental = true, isTogglable = false, toolTip = "Changes the color of the input indicator next to the buttons." },
+                new ButtonInfo { buttonText = "Change Input Text Color", overlapText = "Change Input Text Color <color=grey>[</color><color=cyan>Cyan</color><color=grey>]</color>", method =() => ChangeInputTextColor(), enableMethod =() => ChangeInputTextColor(), disableMethod =() => ChangeInputTextColor(false), incremental = true, isTogglable = false, toolTip = "Changes the color of the input indicator next to the buttons." },
 
                 new ButtonInfo { buttonText = "Disable Favorite Keybind", enableMethod =() => disableFavoritingKeybind = true, disableMethod =() => disableFavoritingKeybind = false, toolTip = "Makes it so toggling a button while holding left grip does nothing.", dontPanic = true },
 
@@ -113,7 +113,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Smooth Menu Position", enableMethod =() => smoothMenuPosition = true, disableMethod =() => smoothMenuPosition = false, toolTip = "Smoothes the menu's position.", dontPanic = true },
                 new ButtonInfo { buttonText = "Smooth Menu Rotation", enableMethod =() => smoothMenuRotation = true, disableMethod =() => smoothMenuRotation = false, toolTip = "Smoothes the menu's rotation.", dontPanic = true },
 
-                new ButtonInfo { buttonText = "Change Menu Scale", overlapText = "Change Menu Scale <color=grey>[</color><color=cyan>1</color><color=grey>]</color>", method =() => Settings.ChangeMenuScale(), enableMethod =() => Settings.ChangeMenuScale(), disableMethod =() => Settings.ChangeMenuScale(false), incremental = true, isTogglable = false, toolTip = "Changes the scale of the menu."},
+                new ButtonInfo { buttonText = "Change Menu Scale", overlapText = "Change Menu Scale <color=grey>[</color><color=cyan>1</color><color=grey>]</color>", method =() => ChangeMenuScale(), enableMethod =() => ChangeMenuScale(), disableMethod =() => ChangeMenuScale(false), incremental = true, isTogglable = false, toolTip = "Changes the scale of the menu."},
 
                 new ButtonInfo { buttonText = "Serversided Button Sounds", enableMethod =() => serversidedButtonSounds = true, disableMethod =() => serversidedButtonSounds = false, toolTip = "Lets everyone in the the room hear the buttons.", dontPanic = true },
 
@@ -124,10 +124,10 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Menu Outline", overlapText = "Outline Menu", enableMethod =() => menuoutline = true, disableMethod =() => menuoutline = false, isTogglable = true, toolTip = "Gives the menu a outline.", dontPanic = true },
                 new ButtonInfo { buttonText = "Change Drop Type", method =() => Utility.ChangeDropType(), enableMethod =() => Utility.ChangeDropType(), disableMethod =() => Utility.ChangeDropType(false), incremental = true, overlapText = "Change Drop Type <color=grey>[<color=cyan>Destroy</color>]</color>", isTogglable = false, toolTip = "Changes the drop type for the menu." },
 
-                new ButtonInfo { buttonText = "Advanced Arraylist", enableMethod =() => Settings.advancedArraylist = true, disableMethod =() => Settings.advancedArraylist = false, toolTip = "Updates the FPS Counter less, making it easier to read.", dontPanic = true },
-                new ButtonInfo { buttonText = "Flip Arraylist", enableMethod =() => Settings.flipArraylist = true, disableMethod =() => Settings.flipArraylist = false, toolTip = "Flips the arraylist at the top of the screen.", dontPanic = true },
+                new ButtonInfo { buttonText = "Advanced Arraylist", enableMethod =() => advancedArraylist = true, disableMethod =() => advancedArraylist = false, toolTip = "Updates the FPS Counter less, making it easier to read.", dontPanic = true },
+                new ButtonInfo { buttonText = "Flip Arraylist", enableMethod =() => flipArraylist = true, disableMethod =() => flipArraylist = false, toolTip = "Flips the arraylist at the top of the screen.", dontPanic = true },
 
-                new ButtonInfo { buttonText = "Disable Arraylist GUI", enableMethod =() => showEnabledModsVR = false, disableMethod =() => Settings.showEnabledModsVR = true, toolTip = "Disables the GUI that shows the enabled mods.", dontPanic = true },
+                new ButtonInfo { buttonText = "Disable Arraylist GUI", enableMethod =() => showEnabledModsVR = false, disableMethod =() => showEnabledModsVR = true, toolTip = "Disables the GUI that shows the enabled mods.", dontPanic = true },
                 new ButtonInfo { buttonText = "Disable Notifications", enableMethod =() => { Settings.Notifications = false; NotificationManager.ClearAllNotifications(); }, disableMethod =() => Settings.Notifications = true, toolTip = "Toggles the Notifcations.", dontPanic = true },
                 new ButtonInfo { buttonText = "Disable Notifications Sound", enableMethod =() => disableNotificationSound = false, disableMethod =() => disableNotificationSound = true, toolTip = "Toggles the Notifcations Sound.", dontPanic = true },
                 new ButtonInfo { buttonText = "Disable Master Client Notifications", enableMethod =() => disableMasterClientNotifications = true, disableMethod =() => disableMasterClientNotifications = false, toolTip = "Disables all notifications regarding master client.", dontPanic = true },
@@ -915,7 +915,7 @@ namespace JupiterX.Menu
             new [] // Internal
             {
                 new ButtonInfo { buttonText = "Search", method = KeyboardManager.Search, isTogglable = false, toolTip = "Lets you search for specific mods."},
-                new ButtonInfo { buttonText = "Global Return", method = Settings.GlobalReturn, isTogglable = false, toolTip = "Returns you to the previous category." },
+                new ButtonInfo { buttonText = "Global Return", method = GlobalReturn, isTogglable = false, toolTip = "Returns you to the previous category." },
                 new ButtonInfo { buttonText = "Accept Prompt", method =() => { NotificationManager.ClearAllNotifications(); CurrentPrompt.AcceptAction?.Invoke(); Utility.StopCurrentPrompt(); }, isTogglable = false },
                 new ButtonInfo { buttonText = "Decline Prompt", method =() => { NotificationManager.ClearAllNotifications(); CurrentPrompt.DeclineAction?.Invoke(); Utility.StopCurrentPrompt(); }, isTogglable = false },
             }
