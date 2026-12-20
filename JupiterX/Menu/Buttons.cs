@@ -900,6 +900,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Saturn", method =() => Application.OpenURL("https://github.com/saturnlamoooooooooooooooo"), isTogglable = false, toolTip = "Created <b>Solar Client Elite</b> and helped around with some mods and developement of <b>JupiterX</b>." },
 
                 new ButtonInfo { buttonText = "Zenith", isTogglable = false, toolTip = "Helped with the <b>Photon Bots</b> for <b>JupiterX</b>." },
+                new ButtonInfo { buttonText = "Bigboi/67Yari", isTogglable = false, toolTip = "Helped with the <b>RPC Code</b> for <b>JupiterX</b>." },
             },
 
             new[] // Achievements
