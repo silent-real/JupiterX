@@ -618,7 +618,15 @@ namespace JupiterX.Menu
                         {
                             foreach (var favoriteMod in favorites.Where(favoriteMod => Buttons.GetIndex(favoriteMod) == null).ToList())
                                 favorites.Remove(favoriteMod);
-                            renderButtons = StringsToInfos(favorites.ToArray());
+
+                            List<ButtonInfo> favButtons = StringsToInfos(favorites.ToArray())
+                                .Where(b => b != null).ToList();
+
+                            ButtonInfo exitFav = GetIndex("Exit Favorite");
+                            if (exitFav != null && !favButtons.Contains(exitFav))
+                                favButtons.Insert(0, exitFav);
+
+                            renderButtons = favButtons.ToArray();
                         }
                         else if (CurrentCategoryName == "Enabled")
                         {
@@ -1326,6 +1334,8 @@ namespace JupiterX.Menu
 
         public static void OnJoinedRoom()
         {
+            bool isMaster = Utility.IsMaster();
+            GetIndex("MasterLabel").overlapText = isMaster ? "You are master client." : "You are not master client.";
             lastRoom = PhotonNetwork.CurrentRoom.Name;
             if (!disableRoomNotifications)
                 NotificationManager.SendNotification("<color=grey>[</color><color=blue>JOIN ROOM</color><color=grey>]</color> Room Code: " + lastRoom);
@@ -1333,6 +1343,8 @@ namespace JupiterX.Menu
 
         public static void OnLeftRoom()
         {
+            bool isMaster = Utility.IsMaster();
+            GetIndex("MasterLabel").overlapText = isMaster ? "You are master client." : "You are not master client.";
             if (clearNotificationsOnDisconnect)
                 NotificationManager.ClearAllNotifications();
 

@@ -222,11 +222,14 @@ namespace JupiterX
         public static void GlobalReturn()
         {
             NotificationManager.ClearAllNotifications();
-            if (Buttons.buttons.TryGetValue("Main", out var mainPage) && mainPage.Length > 0)
-                Toggle(mainPage[0].buttonText, true);
+
+            Buttons.CurrentCategoryName = "Main";
+            pageNumber = 0;
 
             if (prompts.Count > 0)
                 StopCurrentPrompt();
+
+            ReloadMenu();
         }
         public static void StopCurrentPrompt() =>
             prompts.RemoveAt(0);

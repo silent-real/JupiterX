@@ -648,7 +648,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Elf Gun <color=grey>[</color><color=cyan>G</color><color=grey>]</color>", method =() => Projectiles.ElfGun(), disableMethod =() => Utility.FixGhostRig(), isTogglable = true, toolTip = "Lets you shoot elfs with a gun." },
             },
 
-            ["Spammers"] = new[] { // Spammers
+            ["Sound Spammers"] = new[] { // Spammers
                 new ButtonInfo { buttonText = "Exit Spammers", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Hand Tap Spam <color=grey>[</color><color=cyan>G</color><color=grey>]</color>", method =() => Spammers.HandTapSpam(), isTogglable = true, toolTip = "Lets you spam a sound while holding <color=grey>[</color><color=cyan>G</color><color=grey>]</color>." },
@@ -799,7 +799,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Exit Enabled", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
             },
 
-            ["Favorites"] = new[] { // Favorites
+            ["Favorite"] = new[] { // Favorites
                 new ButtonInfo { buttonText = "Exit Favorite", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
             },
 
