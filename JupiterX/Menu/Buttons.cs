@@ -27,9 +27,9 @@ namespace JupiterX.Menu
 {
     public class Buttons
     {
-        public static ButtonInfo[][] buttons = new ButtonInfo[][]
+        public static Dictionary<string, ButtonInfo[]> buttons = new Dictionary<string, ButtonInfo[]>
         {
-            new ButtonInfo[] { // Main Mods
+            ["Main"] = new[] { // Main Mods
                 new ButtonInfo { buttonText = "Join Discord", method = Important.JoinDiscord, isTogglable = false, toolTip = "Invites you to join the discord server."},
 
                 new ButtonInfo { buttonText = "Settings", method =() => CurrentCategoryName = "Settings", isTogglable = false, toolTip = "Opens the main settings page for the menu."},
@@ -65,7 +65,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Credits", method =() => CurrentCategoryName = "Credits", isTogglable = false, toolTip = "Opens the credits page." }
             },
 
-            new ButtonInfo[] { // Settings
+            ["Settings"] = new[] { // Settings
                 new ButtonInfo { buttonText = "Exit Settings", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Menu Settings", method =() => CurrentCategoryName = "Menu Settings", isTogglable = false, toolTip = "Opens the menu settings page for the menu." },
@@ -77,7 +77,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Plugin Settings", method =() => CurrentCategoryName = "Plugin Settings", isTogglable = false, toolTip = "Opens the settings for the plugins."},
             },
 
-            new ButtonInfo[] { // Menu Settings
+            ["Menu Settings"] = new[] { // Menu Settings
                 new ButtonInfo { buttonText = "Exit Menu Settings", method =() => CurrentCategoryName = "Settings", isTogglable = false, toolTip = "Returns to the settings page of the menu." },
 
                 new ButtonInfo { buttonText = "Right Hand", enableMethod =() => RightHanded = true, disableMethod =() => RightHanded = false, toolTip = "Puts the menu on your right hand.", dontPanic = true },
@@ -159,14 +159,14 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Load Preferences", method =() => Utility.LoadPreferences(), isTogglable = false, toolTip = "Loads your saved mods from a file." },
             },
 
-            new ButtonInfo[] { // Movement Settings
+            ["Movement Settings"] = new[] { // Movement Settings
                 new ButtonInfo { buttonText = "Exit Movement Settings", method =() => CurrentCategoryName = "Settings", isTogglable = false, toolTip = "Returns to the settings page of the menu." },
 
                 new ButtonInfo { buttonText = "Change Fly Speed", method =() => Movement.ChangeFlySpeed(), enableMethod =() => Movement.ChangeFlySpeed(), disableMethod =() => Movement.ChangeFlySpeed(false), incremental = true, overlapText = "Change Fly Speed <color=grey>[<color=cyan>Very Slow</color>]</color>", isTogglable = false, toolTip = "Changes the current fly speed." },
                 new ButtonInfo { buttonText = "Change Arm Length", method =() => Movement.ChangeArmLength(), enableMethod =() => Movement.ChangeArmLength(), disableMethod =() => Movement.ChangeArmLength(false), incremental = true, overlapText = "Change Arm Length <color=grey>[<color=cyan>Steam</color>]</color>", isTogglable = false, toolTip = "Changes your arm length." },
             },
 
-            new ButtonInfo[] { // Gun Settings
+            ["Gun Settings"] = new[] { // Gun Settings
                 new ButtonInfo { buttonText = "Exit Gun Settings", method =() => CurrentCategoryName = "Settings", isTogglable = false, toolTip = "Returns to the settings page of the menu." },
 
                 new ButtonInfo { buttonText = "Disable Gun Pointer", enableMethod =() => disableGunPointer = true, disableMethod =() => disableGunPointer = false, isTogglable = true, toolTip = "Disables the gun pointer.", dontPanic = true },
@@ -180,7 +180,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Change Gun Direction", overlapText = "Change Gun Direction <color=grey>[</color><color=cyan>Default</color><color=grey>]</color>", method =() => ChangeGunDirection(), enableMethod =() => ChangeGunDirection(), disableMethod =() => ChangeGunDirection(false), incremental = true, isTogglable = false, toolTip = "Changes the direction of the gun."},
             },
 
-            new ButtonInfo[] { // Important
+            ["Important"] = new[] { // Important
                 new ButtonInfo { buttonText = "Exit Important", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Quit Game", method =() => Important.QuitGame(), isTogglable = false, toolTip = "Quits your game." },
@@ -221,7 +221,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Get RoomClosed", method =() => Important.GetCloudscriptFunction("RoomClosed"), isTogglable = false, toolTip = "Saves the games cloudscript function \"RoomClosed\" to a file." },
             },
 
-            new ButtonInfo[] { // Safety
+            ["Safety"] = new[] { // Safety
                 new ButtonInfo { buttonText = "Exit Safety", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Panic", method =() => Utility.Panic(), isTogglable = false, toolTip = "Disables every mod you have enabled." },
@@ -238,7 +238,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Show Anti Cheat Reports <color=grey>[</color><color=cyan>All</color><color=grey>]</color>", enableMethod =() => AntiCheatPatches.AntiCheatAll = true, disableMethod =() => AntiCheatPatches.AntiCheatAll = false, toolTip = "Gives you a notification every time anyone has been reported by the anti cheat."},
             },
 
-            new ButtonInfo[] { // Computer
+            ["Computer"] = new[] { // Computer
                 new ButtonInfo { buttonText = "Exit Computer", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Disconnect", method =() => Important.Leave(), isTogglable = false, toolTip = "Disconnects you from the lobby." },
@@ -257,7 +257,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Join Code 'DAISY'", method =() => Important.JoinCode("DAISY"), isTogglable = false, toolTip = "Lets you join the code \"DAISY\"." },
             },
 
-            new ButtonInfo[] { // Movement
+            ["Movement"] = new[] { // Movement
                 new ButtonInfo { buttonText = "Exit Movement", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Platforms <color=grey>[</color><color=cyan>G</color><color=grey>]</color>", method =() => Movement.Platforms(), isTogglable = true, toolTip = "Lets you walk on air while holding grip." },
@@ -315,7 +315,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Disable Head Collider", method =() => GorillaTagger.Instance.headCollider.enabled = false, disableMethod =() => GorillaTagger.Instance.headCollider.enabled = true, toolTip = "Disables your head's collider."},
             },
 
-            new ButtonInfo[] { // Advantage
+            ["Advantage"] = new[] { // Advantage
                 new ButtonInfo { buttonText = "Exit Advantage", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Tag All", method =() => Advantage.TagAll(), disableMethod = Utility.FixGhostRig, isTogglable = true, toolTip = "Lets you tag everyone in the lobby." },
@@ -325,7 +325,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Flick Tag Gun", method =() => Advantage.FlickTagGun(), isTogglable = true, toolTip = "Lets you flick tag someone with a gun." },
             },
 
-            new ButtonInfo[] { // VRRig
+            ["VRRig"] = new[] { // VRRig
                 new ButtonInfo { buttonText = "Exit VRRig", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Ghost Monke <color=grey>[</color><color=cyan>A</color><color=grey>]</color>", method =() => vRRig.GhostMonke(), disableMethod = Utility.FixGhostRig, isTogglable = true, toolTip = "Lets you become a ghost." },
@@ -347,7 +347,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Amputate Rig", method = vRRig.AmputateRig, disableMethod =() => Utility.ActualRig().enabled = true, toolTip = "Removes all of your limbs from your rig."},
             },
 
-            new ButtonInfo[] { // Visual
+            ["Visual"] = new[] { // Visual
                 new ButtonInfo { buttonText = "Exit Visual", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Chams", method =() => Visual.Chams(true), disableMethod =() => Visual.Chams(false), isTogglable = true, toolTip = "Lets you see players through walls." },
@@ -385,7 +385,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "X-Ray <color=grey>[</color><color=cyan>T</color><color=grey>]</color>", method = Visual.Xray, toolTip = "Lets you see through objects when holding <color=cyan>trigger</color>."},
             },
 
-            new ButtonInfo[] { // Fun
+            ["Fun"] = new[] { // Fun
                 new ButtonInfo { buttonText = "Exit Fun", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Spin Head X", method =() => Fun.SpinHead("x"), disableMethod = Fun.FixHead, toolTip = "Spins your head on the X axis."},
@@ -430,7 +430,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Close Basement Door", method =() => Fun.ChangeDoorState(GTDoor.DoorState.Closed), isTogglable = false, toolTip = "Gets the room info and writes it to a file." },
             },
 
-            new ButtonInfo[] { // Name
+            ["Name"] = new[] { // Name
                 new ButtonInfo { buttonText = "Exit Name", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Menu Name Tag", method =() => Name.MenuNameTag(), isTogglable = true, toolTip = "Sets your name to the menu name." },
@@ -463,7 +463,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Emoji Name (16)", method =() => Utility.BetaEmojiName(15), isTogglable = true, toolTip = "Sets your name as a emoji." },
             },
 
-            new ButtonInfo[] { // Prefabs
+            ["Prefabs"] = new[] { // Prefabs
                 new ButtonInfo { buttonText = "Exit Prefabs", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu."},
 
                 new ButtonInfo { buttonText = "Get Fucked Spawn <color=grey>[</color><color=cyan>FOREST</color><color=grey>]</color>", method =() => Experimental.GetFucked(), isTogglable = false, toolTip = "Spawns the word 'Get Fucked' using stickable targets in forest." },
@@ -492,7 +492,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Target Dick Spawner <color=grey>[</color><color=cyan>G</color><color=grey>]</color>", method =() => Utility.DickSpawn(), isTogglable = true, toolTip = "Lets you spawn a dick out of targets." },
             },
 
-            new ButtonInfo[] { // Overpowered
+            ["Overpowered"] = new[] { // Overpowered
                 new ButtonInfo { buttonText = "Exit Overpowered", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Cosmetix", method =() => Utility.UnlockAll(), isTogglable = false, toolTip = "Gives you every cosmetic in the game." },
@@ -555,10 +555,10 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Set GameMode <color=grey>[</color><color=cyan>ERROR</color><color=grey>]</color>", method =() => Experimental.SetGameMode("ERROR"), isTogglable = false, toolTip = "Sets the game mode to battle." },
             },
 
-            new ButtonInfo[] { // Experimental
+            ["Experimental"] = new[] { // Experimental
                 new ButtonInfo { buttonText = "Exit Experimental", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
-                new ButtonInfo { buttonText = "Show Full Mod Amount", method =() => NotificationManager.SendNotification($"Full amount: {buttons.SelectMany(list => list).ToArray().Length}"), isTogglable = false, toolTip = "Shows the amount of mods on the menu." },
+                new ButtonInfo { buttonText = "Show Full Mod Amount", method =() => NotificationManager.SendNotification($"Full amount: {buttons.Values.SelectMany(list => list).ToArray().Length}"), isTogglable = false, toolTip = "Shows the amount of mods on the menu." },
 
                 new ButtonInfo { buttonText = "Grab RPC Data", method =() => Experimental.GrabRPCData(), isTogglable = false, toolTip = "Grabs all the games rpcs and writes them to a file." },
                 new ButtonInfo { buttonText = "Grab Game Info", method =() => Experimental.GrabGameInfo(), isTogglable = false, toolTip = "Grabs the games info and writes them to a file." },
@@ -572,7 +572,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Freeze All", method =() => Utility.PacketStresser(), isTogglable = true, toolTip = "Attempts to freeze everyone in the lobby." },
             },
 
-            new ButtonInfo[] { // Master
+            ["Master"] = new[] { // Master
                 new ButtonInfo { buttonText = "Exit Master", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu."},
 
                 new ButtonInfo { buttonText = "MasterLabel", label = true },
@@ -620,7 +620,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Spawn Green Lucy", method =() => Overpowered.SpawnColouredLucy(Color.green), isTogglable = true, toolTip = "Spawns the ghost Lucy in forest." },
             },
 
-            new ButtonInfo[] { // Projectiles
+            ["Projectiles"] = new[] { // Projectiles
                 new ButtonInfo { buttonText = "Exit Projectiles", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Snowball Spam <color=grey>[</color><color=cyan>G</color><color=grey>]</color>", method =() => Projectiles.SnowballSpam(), isTogglable = true, toolTip = "Lets you spam snowballs when holding <color=grey>[</color><color=cyan>G</color><color=grey>]</color>." },
@@ -648,7 +648,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Elf Gun <color=grey>[</color><color=cyan>G</color><color=grey>]</color>", method =() => Projectiles.ElfGun(), disableMethod =() => Utility.FixGhostRig(), isTogglable = true, toolTip = "Lets you shoot elfs with a gun." },
             },
 
-            new ButtonInfo[] { // Spammers
+            ["Spammers"] = new[] { // Spammers
                 new ButtonInfo { buttonText = "Exit Spammers", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Hand Tap Spam <color=grey>[</color><color=cyan>G</color><color=grey>]</color>", method =() => Spammers.HandTapSpam(), isTogglable = true, toolTip = "Lets you spam a sound while holding <color=grey>[</color><color=cyan>G</color><color=grey>]</color>." },
@@ -664,15 +664,15 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Custom Sound Spam", overlapText = "Custom Sound Spam <color=grey>[</color><color=cyan>0</color><color=grey>]</color>", method = Spammers.CustomSoundSpam, toolTip = "Plays the selected sound when holding <color=cyan>G</color>." },
             },
 
-            new ButtonInfo[] { // Soundboard
+            ["Soundboard"] = new[] { // Soundboard
                 new ButtonInfo { buttonText = "Exit Soundboard", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
             },
 
-            new ButtonInfo[] { // Players
+            ["Players"] = new[] { // Players
                 new ButtonInfo { buttonText = "Exit Players", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
             },
 
-            new ButtonInfo[] { // Gorilla Tag Horror Mods
+            ["Gorilla Tag Horror"] = new[] { // Gorilla Tag Horror Mods
                 new ButtonInfo { buttonText = "Exit Gorilla Tag Horror", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the settings page of the menu." },
 
                 new ButtonInfo { buttonText = "Spawn Timmy", method =() => GorillaTagHorror.SpawnTimmy(), toolTip = "Spawns a timmy above your head.", isTogglable = true },
@@ -735,7 +735,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Joystick Control Monsters <color=grey>[</color><color=cyan>RJ</color><color=grey>]</color>", method =() => GorillaTagHorror.JoystickControlMonters(), toolTip = "Lets you control the monsters movement with your right joystick.", isTogglable = true },
             },
 
-            new ButtonInfo[] { // Photon Bots | mocas stinky -nova
+            ["Photon Bots"] = new[] { // Photon Bots | mocas stinky -nova
                 new ButtonInfo { buttonText = "Exit Photon Bots", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
 
                 new ButtonInfo { buttonText = "Spawn Bots", method =() => PhotonBots.SpawnBots(), isTogglable = false, toolTip = "Spawns photon bots in the current room." },
@@ -793,17 +793,17 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Bot Crash", enableMethod =() => PhotonBots.botCrash = true, disableMethod =() => PhotonBots.botCrash = false, isTogglable = true, toolTip = "Makes bots send crash events." },
             },
 
-            new ButtonInfo[] { }, // Temporary Category
+            ["Temporary Category"] = new ButtonInfo[] { }, // Temporary Category
 
-            new ButtonInfo[] { // Enabled
+            ["Enabled"] = new[] { // Enabled
                 new ButtonInfo { buttonText = "Exit Enabled", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
             },
 
-            new ButtonInfo[] { // Favorites
+            ["Favorites"] = new[] { // Favorites
                 new ButtonInfo { buttonText = "Exit Favorite", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page of the menu." },
             },
 
-            new[] { // Menu Presets
+            ["Menu Presets"] = new[] { // Menu Presets
                 new ButtonInfo { buttonText = "Exit Menu Presets", method =() => CurrentCategoryName = "Menu Settings", isTogglable = false, toolTip = "Returns to the settings for the menu."},
 
                 new ButtonInfo { buttonText = "Nova Preset", method =() => Presets.NovaPreset(), isTogglable = false, toolTip = "Saves a custom preset."},
@@ -839,7 +839,7 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Load Custom Preset 10", method =() => Presets.LoadCustomPreset(10), isTogglable = false, toolTip = "Loads a custom preset."},
             },
 
-            new[] { // Admin
+            ["Admin"] = new[] { // Admin
                 new ButtonInfo { buttonText = "Exit Admin", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Opens the visual page for the menu" },
 
                 new ButtonInfo { buttonText = "Get Console Users", method =() => Experimental.GetMenuUsers(), isTogglable = false, toolTip = "Gets all users using console" },
@@ -883,13 +883,13 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Admin Stop Photon Bots Gun", method =() => Experimental.StopPhotonBotsGun(), isTogglable = true, toolTip = "Disables who you shoot photon bots who are using console or jupiterx" },
             },
 
-            new[] { // Plugin Settings
+            ["Plugin Settings"] = new[] { // Plugin Settings
                 new ButtonInfo { buttonText = "Exit Plugin Settings", method =() => CurrentCategoryName = "Settings", isTogglable = false, toolTip = "Returns you back to the settings menu." },
 
                 new ButtonInfo { buttonText = "Reload Plugins", method = PluginManager.ReloadPlugins, isTogglable = false, toolTip = "Reloads all of your plugins." }
             },
 
-            new[] { // Credits
+            ["Credits"] = new[] { // Credits
                 new ButtonInfo { buttonText = "Exit Credits", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns you back to the main page." },
 
                 new ButtonInfo { buttonText = "Nova", method =() => Application.OpenURL("https://github.com/silent-real"), isTogglable = false, toolTip = "Nova is the main developer of <b>JupiterX</b> she makes and ports most of the mods on the menu." },
@@ -903,16 +903,16 @@ namespace JupiterX.Menu
                 new ButtonInfo { buttonText = "Bigboi/67Yari", isTogglable = false, toolTip = "Helped with the <b>RPC Code</b> for <b>JupiterX</b>." },
             },
 
-            new[] // Achievements
+            ["Achievements"] = new[] // Achievements
             {
                 new ButtonInfo { buttonText = "Exit Achievements", method = () => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns you back to the main page." }
             },
 
-            new[] { // Sound Library
+            ["Sound Library"] = new[] { // Sound Library
                 new ButtonInfo { buttonText = "Exit Sound Library", method =() => Soundboard.LoadSoundboard(), isTogglable = false, toolTip = "Returns you back to the soundboard." }
             },
 
-            new [] // Internal
+            ["Internal"] = new[] // Internal
             {
                 new ButtonInfo { buttonText = "Search", method = KeyboardManager.Search, isTogglable = false, toolTip = "Lets you search for specific mods."},
                 new ButtonInfo { buttonText = "Global Return", method = GlobalReturn, isTogglable = false, toolTip = "Returns you to the previous category." },
@@ -921,172 +921,141 @@ namespace JupiterX.Menu
             }
         };
 
-        public static string[] categoryNames =
-        {
-            "Main",
-            "Settings",
-            "Menu Settings",
-            "Movement Settings",
-            "Gun Settings",
-
-            "Important",
-            "Safety",
-            "Computer",
-            "Movement",
-            "Advantage",
-            "VRRig",
-            "Visual",
-            "Fun",
-            "Name",
-            "Prefabs",
-            "Overpowered",
-            "Experimental",
-            "Master",
-
-            "Projectiles",
-            "Sound Spammers",
-
-            "Soundboard",
-            "Players",
-            "Gorilla Tag Horror",
-            "Photon Bots",
-
-            "Temporary Category",
-
-            "Enabled",
-            "Favorite",
-            "Menu Presets",
-            "Admin",
-            "Plugin Settings",
-            "Credits",
-            "Achievements",
-            "Sound Library",
-            "Internal",
-        };
-
-        public static int _currentCategoryIndex;
+        public static string _currentCategoryName = "Main";
         public static event Action OnCategoryChanged;
 
-        public static int CurrentCategoryIndex
+        public static string CurrentCategoryName
         {
-            get => _currentCategoryIndex;
+            get => _currentCategoryName;
             set
             {
-                _currentCategoryIndex = value;
+                if (!Buttons.buttons.ContainsKey(value))
+                    value = "Main";
+
+                _currentCategoryName = value;
                 pageNumber = 0;
 
                 OnCategoryChanged?.Invoke();
             }
         }
 
-        public static string CurrentCategoryName
+        public static int CurrentCategoryIndex
         {
-            get => Buttons.categoryNames[CurrentCategoryIndex];
-            set => CurrentCategoryIndex = Buttons.GetCategory(value);
+            get => Buttons.GetCategoryIndex(CurrentCategoryName);
+            set => CurrentCategoryName = Buttons.GetCategoryName(value);
         }
 
-        private static readonly Dictionary<string, (int Category, int Index)> cacheGetIndex = new Dictionary<string, (int Category, int Index)>(); // Looping through 800 elements is not a light task :/
+        public static string GetCategoryName(int index)
+        {
+            if (index < 0 || index >= buttons.Count)
+                return "Main";
+            return buttons.Keys.ElementAt(index);
+        }
+
+        public static int GetCategoryIndex(string categoryName)
+        {
+            if (string.IsNullOrEmpty(categoryName))
+                return 0;
+            int i = 0;
+            foreach (var key in buttons.Keys)
+            {
+                if (key == categoryName)
+                    return i;
+                i++;
+            }
+            return 0;
+        }
+
+        private static readonly Dictionary<string, ButtonInfo> cacheGetIndex = new Dictionary<string, ButtonInfo>();
 
         public static ButtonInfo GetIndex(string buttonText)
         {
             if (buttonText == null)
                 return null;
 
-            if (cacheGetIndex.TryGetValue(buttonText, out var cacheData))
-            {
-                try
-                {
-                    if (buttons[cacheData.Category][cacheData.Index].buttonText == buttonText)
-                        return buttons[cacheData.Category][cacheData.Index];
-                }
-                catch { cacheGetIndex.Remove(buttonText); }
-            }
+            if (cacheGetIndex.TryGetValue(buttonText, out var cached) && cached != null && cached.buttonText == buttonText)
+                return cached;
 
-            int categoryIndex = 0;
-            foreach (ButtonInfo[] buttons in buttons)
+            foreach (var category in buttons.Values)
             {
-                int buttonIndex = 0;
-                foreach (ButtonInfo button in buttons)
+                foreach (var button in category)
                 {
                     if (button.buttonText == buttonText)
                     {
-                        try
-                        {
-                            cacheGetIndex.Add(buttonText, (categoryIndex, buttonIndex));
-                        }
-                        catch
-                        {
-                            cacheGetIndex.Remove(buttonText);
-                        }
-
+                        cacheGetIndex[buttonText] = button;   // overwrite instead of Add/Remove try-catch
                         return button;
                     }
-                    buttonIndex++;
                 }
-                categoryIndex++;
             }
 
             return null;
         }
-        public static int GetCategory(string categoryName) =>
-            categoryNames.ToList().IndexOf(categoryName);
 
-        public static int AddCategory(string categoryName)
+        public static string GetCategory(string categoryName) =>
+            buttons.ContainsKey(categoryName) ? categoryName : "Main";
+
+        public static string AddCategory(string categoryName)
         {
-            List<ButtonInfo[]> buttonInfoList = buttons.ToList();
-            buttonInfoList.Add(new ButtonInfo[] { });
-            buttons = buttonInfoList.ToArray();
+            if (!buttons.ContainsKey(categoryName))
+                buttons[categoryName] = Array.Empty<ButtonInfo>();
 
-            List<string> categoryList = categoryNames.ToList();
-            categoryList.Add(categoryName);
-            categoryNames = categoryList.ToArray();
-
-            return buttons.Length - 1;
+            return categoryName;
         }
+
         public static void RemoveCategory(string categoryName)
         {
-            List<ButtonInfo[]> buttonInfoList = buttons.ToList();
-            buttonInfoList.RemoveAt(GetCategory(categoryName));
-            buttons = buttonInfoList.ToArray();
-
-            List<string> categoryList = categoryNames.ToList();
-            categoryList.Remove(categoryName);
-            categoryNames = categoryList.ToArray();
+            buttons.Remove(categoryName);
         }
-        public static void AddButton(int category, ButtonInfo button, int index = -1)
+
+        public static void AddButton(string category, ButtonInfo button, int index = -1)
         {
-            List<ButtonInfo> buttonInfoList = buttons[category].ToList();
-            if (index > 0)
+            if (!buttons.TryGetValue(category, out var list))
+                list = Array.Empty<ButtonInfo>();
+
+            var buttonInfoList = list.ToList();
+            if (index >= 0 && index < buttonInfoList.Count)
                 buttonInfoList.Insert(index, button);
             else
                 buttonInfoList.Add(button);
 
             buttons[category] = buttonInfoList.ToArray();
+            cacheGetIndex.Remove(button.buttonText);
         }
-        public static void AddButtons(int category, ButtonInfo[] buttons, int index = -1)
+
+        public static void AddButtons(string category, ButtonInfo[] newButtons, int index = -1)
         {
-            List<ButtonInfo> buttonInfoList = Buttons.buttons[category].ToList();
-            if (index > 0)
+            if (!buttons.TryGetValue(category, out var list))
+                list = Array.Empty<ButtonInfo>();
+
+            var buttonInfoList = list.ToList();
+            if (index >= 0 && index < buttonInfoList.Count)
+                buttonInfoList.InsertRange(index, newButtons);
+            else
+                buttonInfoList.AddRange(newButtons);
+
+            buttons[category] = buttonInfoList.ToArray();
+            foreach (var b in newButtons)
+                cacheGetIndex.Remove(b.buttonText);
+        }
+
+        public static void RemoveButton(string category, string name, int index = -1)
+        {
+            if (!buttons.TryGetValue(category, out var list))
+                return;
+
+            var buttonInfoList = list.ToList();
+            if (index >= 0 && index < buttonInfoList.Count)
             {
-                for (int i = 0; i < buttons.Length; i++)
-                    buttonInfoList.Insert(index + i, buttons[i]);
+                cacheGetIndex.Remove(buttonInfoList[index].buttonText);
+                buttonInfoList.RemoveAt(index);
             }
             else
-                buttonInfoList.AddRange(buttons);
-
-            Buttons.buttons[category] = buttonInfoList.ToArray();
-        }
-        public static void RemoveButton(int category, string name, int index = -1)
-        {
-            List<ButtonInfo> buttonInfoList = buttons[category].ToList();
-            if (index > 0)
-                buttonInfoList.RemoveAt(index);
-            else
             {
-                foreach (var button in buttonInfoList.Where(button => button.buttonText == name))
+                var match = buttonInfoList.FirstOrDefault(b => b.buttonText == name);
+                if (match != null)
                 {
-                    buttonInfoList.Remove(button);
-                    break;
+                    cacheGetIndex.Remove(match.buttonText);
+                    buttonInfoList.Remove(match);
                 }
             }
 

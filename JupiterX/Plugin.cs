@@ -94,7 +94,7 @@ namespace JupiterX
             try
             {
                 string allButtonsPath = Path.Combine(Application.persistentDataPath, "JupiterX/AllButtons.txt");
-                string[] newButtonNames = Buttons.buttons.SelectMany(list => list).Select(button => button.buttonText).ToArray();
+                string[] newButtonNames = Buttons.buttons.Values.SelectMany(list => list).Select(button => button.buttonText).ToArray();
                 if (File.Exists(allButtonsPath))
                 {
                     string[] oldButtonNames = File.ReadAllText(allButtonsPath).Split('\n');

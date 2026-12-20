@@ -291,13 +291,11 @@ namespace JupiterX.Managers
             searchResults.Clear();
             lastQuery = null;
 
-            int categoryIndex = 0;
-            foreach (ButtonInfo[] list in Menu.Buttons.buttons)
+            foreach (var kvp in Menu.Buttons.buttons)
             {
-                bool admin = Menu.Buttons.categoryNames[categoryIndex++].Contains("Admin");
-                if (admin) continue;
+                if (kvp.Key.Contains("Admin")) continue;
 
-                foreach (ButtonInfo b in list)
+                foreach (ButtonInfo b in kvp.Value)
                 {
                     if (b == null || b.label || ExcludedFromSearch.Contains(b.buttonText)) continue;
                     searchIndex.Add((b, Normalize(b.overlapText ?? b.buttonText)));

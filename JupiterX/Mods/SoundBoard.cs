@@ -46,7 +46,7 @@ namespace JupiterX.Mods
             if (!Directory.Exists(basePath))
                 Directory.CreateDirectory(basePath);
             List<string> enabledSounds = new List<string>();
-            foreach (ButtonInfo binfo in Buttons.buttons[14])
+            foreach (ButtonInfo binfo in Buttons.buttons[Buttons.GetCategory("Soundboard")])
             {
                 if (binfo.enabled)
                     enabledSounds.Add(binfo.overlapText);

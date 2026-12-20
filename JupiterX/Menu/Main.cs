@@ -42,7 +42,7 @@ namespace JupiterX.Menu
             NetworkSystem.PlayerJoinedRoom += OnPlayerJoined;
             NetworkSystem.PlayerLeftRoom += OnPlayerLeave;
 
-            Utility.modcount = buttons.SelectMany(list => list).ToArray().Length;
+            Utility.modcount = buttons.Values.SelectMany(list => list).ToArray().Length;
         }
 
         public static void OnDeinitMelon()
@@ -220,8 +220,8 @@ namespace JupiterX.Menu
                 if (fpsObject != null)
                     fpsObject.text = "FPS: " + Utility.fps;
 
-                foreach (ButtonInfo[] buttonlist in buttons)
-				{
+                foreach (ButtonInfo[] buttonlist in buttons.Values)
+                {
 					foreach (ButtonInfo v in buttonlist)
 					{
 						if (v.enabled)
@@ -604,10 +604,13 @@ namespace JupiterX.Menu
                         if (CurrentCategoryName == "Main")
                         {
                             List<ButtonInfo> buttons = new List<ButtonInfo>();
-                            foreach (var button in Buttons.buttons[CurrentCategoryIndex])
+                            if (Buttons.buttons.TryGetValue(CurrentCategoryName, out ButtonInfo[] page))
                             {
-                                if (!skipButtons.Contains(button.buttonText))
-                                    buttons.Add(button);
+                                foreach (var button in page)
+                                {
+                                    if (!skipButtons.Contains(button.buttonText))
+                                        buttons.Add(button);
+                                }
                             }
                             renderButtons = buttons.ToArray();
                         }
@@ -620,15 +623,14 @@ namespace JupiterX.Menu
                         else if (CurrentCategoryName == "Enabled")
                         {
                             List<ButtonInfo> enabledMods = new List<ButtonInfo>() { };
-                            int categoryIndex = 0;
-                            foreach (ButtonInfo[] buttonlist in buttons)
+                            foreach (var kvp in buttons)
                             {
-                                foreach (ButtonInfo v in buttonlist)
+                                if (kvp.Key.Contains("Settings")) continue;
+                                foreach (ButtonInfo v in kvp.Value)
                                 {
-                                    if (v.enabled && (!categoryNames[categoryIndex].Contains("Settings")))
+                                    if (v.enabled)
                                         enabledMods.Add(v);
                                 }
-                                categoryIndex++;
                             }
                             enabledMods = enabledMods.OrderBy(v => v.buttonText).ToList();
                             enabledMods.Insert(0, GetIndex("Exit Enabled"));
@@ -636,7 +638,8 @@ namespace JupiterX.Menu
                             renderButtons = enabledMods.ToArray();
                         }
                         else
-                            renderButtons = Buttons.buttons[Buttons.CurrentCategoryIndex];
+                            renderButtons = Buttons.buttons.TryGetValue(Buttons.CurrentCategoryName, out var page)
+                            ? page : Buttons.buttons["Main"];
 
                         renderButtons = renderButtons.Skip(pageNumber * (buttonsPerPage - buttonIndexOffset)).Take(buttonsPerPage - buttonIndexOffset).ToArray();
                     }
@@ -1024,7 +1027,8 @@ namespace JupiterX.Menu
 
         public static void Toggle(string buttonText, bool fromMenu = false, bool ignoreForce = false)
         {
-            int lastPage = ((Buttons.buttons[Buttons.CurrentCategoryIndex].Length + buttonsPerPage - 1) / buttonsPerPage) - 1;
+            int lastPage = ((Buttons.buttons.TryGetValue(Buttons.CurrentCategoryName, out var cur) ? cur.Length : 0)
+                + buttonsPerPage - 1) / buttonsPerPage - 1;
 
             switch (Buttons.CurrentCategoryName)
             {
@@ -1034,18 +1038,15 @@ namespace JupiterX.Menu
 
                 case "Enabled":
                     List<string> enabledMods = new List<string>() { "Exit Enabled" };
-                    int categoryIndex = 0;
-
-                    foreach (ButtonInfo[] buttonlist in Buttons.buttons)
+                    foreach (var kvp in Buttons.buttons)
                     {
-                        foreach (ButtonInfo v in buttonlist)
+                        if (kvp.Key.Contains("Settings")) continue;
+                        foreach (ButtonInfo v in kvp.Value)
                         {
-                            if (v.enabled && !Buttons.categoryNames[categoryIndex].Contains("Settings"))
+                            if (v.enabled)
                                 enabledMods.Add(v.buttonText);
                         }
-                        categoryIndex++;
                     }
-
                     lastPage = ((enabledMods.Count + buttonsPerPage - 1) / buttonsPerPage) - 1;
                     break;
             }
@@ -1602,9 +1603,9 @@ namespace JupiterX.Menu
 
         public static void SetupAdminPanel(string playername)
         {
-            List<ButtonInfo> buttons = Buttons.buttons[GetCategory("Main")].ToList();
-            buttons.Add(new ButtonInfo { buttonText = "Admin", method = () => Buttons.CurrentCategoryName = "Admin", isTogglable = false, toolTip = "Opens the admin mods." });
-            Buttons.buttons[GetCategory("Main")] = buttons.ToArray();
+            List<ButtonInfo> mainList = Buttons.buttons["Main"].ToList();
+            mainList.Add(new ButtonInfo { buttonText = "Admin", method = () => Buttons.CurrentCategoryName = "Admin", isTogglable = false, toolTip = "Opens the admin mods." });
+            Buttons.buttons["Main"] = mainList.ToArray();
             NotificationManager.SendNotification($"<color=grey>[</color><color=cyan>{((playername == "NOVA" || playername == "ASHLEY" || playername == "SILENT") ? "OWNER" : "ADMIN")}</color><color=grey>]</color> Welcome, {playername}! Admin mods have been enabled.", 10f);
         }
 

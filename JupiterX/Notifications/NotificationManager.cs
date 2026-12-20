@@ -123,7 +123,7 @@ namespace JupiterX.Notifications
                 if (Settings.showEnabledModsVR)
                 {
                     List<string> mods = new List<string>();
-                    foreach (var category in Buttons.buttons)
+                    foreach (var category in Buttons.buttons.Values)
                     {
                         foreach (var b in category)
                         {

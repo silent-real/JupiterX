@@ -69,7 +69,7 @@ namespace JupiterX.Managers
                 p.Instances.Clear();
             }
             Plugins.Clear();
-            int category = Buttons.GetCategory("Plugin Settings");
+            string category = Buttons.GetCategory("Plugin Settings");
             Buttons.buttons[category] = new ButtonInfo[]
             {
                 new ButtonInfo

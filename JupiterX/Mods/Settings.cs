@@ -222,7 +222,8 @@ namespace JupiterX
         public static void GlobalReturn()
         {
             NotificationManager.ClearAllNotifications();
-            Toggle(Buttons.buttons[Buttons.CurrentCategoryIndex][Buttons.GetCategory("Main")].buttonText, true);
+            if (Buttons.buttons.TryGetValue("Main", out var mainPage) && mainPage.Length > 0)
+                Toggle(mainPage[0].buttonText, true);
 
             if (prompts.Count > 0)
                 StopCurrentPrompt();

@@ -1558,7 +1558,7 @@ namespace JupiterX
         {
             if (disablepanicprompt)
             {
-                foreach (ButtonInfo[] btn in Buttons.buttons)
+                foreach (ButtonInfo[] btn in Buttons.buttons.Values)
                 {
                     foreach (ButtonInfo button in btn)
                     {
@@ -1571,7 +1571,7 @@ namespace JupiterX
             {
                 Prompt("Are you sure you want to panic ?\nthis disables every mod", () =>
                 {
-                    foreach (ButtonInfo[] btn in Buttons.buttons)
+                    foreach (ButtonInfo[] btn in Buttons.buttons.Values)
                     {
                         foreach (ButtonInfo button in btn)
                         {
@@ -1853,7 +1853,7 @@ namespace JupiterX
                 menuScaleIndex = menuScaleIndex,
                 FlySpeedAmount = Movement.FlySpeedAmount,
                 ArmSizeAmount = Movement.ArmSizeAmount,
-                enabledMods = Buttons.buttons.SelectMany(x => x).Where(x => x.enabled).Select(x => x.buttonText).ToList(),
+                enabledMods = Buttons.buttons.Values.SelectMany(x => x).Where(x => x.enabled).Select(x => x.buttonText).ToList(),
                 favorites = favorites,
                 quickactions = quickActions
             };
@@ -1882,7 +1882,7 @@ namespace JupiterX
                 Movement.ArmSizeAmount = settings.ArmSizeAmount - 1; Movement.ChangeArmLength();
 
                 HashSet<string> enabled = settings.enabledMods.ToHashSet();
-                foreach (ButtonInfo button in Buttons.buttons.SelectMany(x => x))
+                foreach (ButtonInfo button in Buttons.buttons.Values.SelectMany(x => x))
                     if (button.enabled != enabled.Contains(button.buttonText))
                         Toggle(button.buttonText);
 

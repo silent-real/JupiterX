@@ -16,6 +16,17 @@ namespace JupiterX.Classes.Menu
 {
     public class ButtonInfo
     {
+        private readonly string categoryName;
+
+        public ButtonInfo()
+        {
+        }
+
+        public ButtonInfo(string categoryName)
+        {
+            this.categoryName = categoryName;
+        }
+
         public string buttonText = "-";
         public string overlapText;
 
